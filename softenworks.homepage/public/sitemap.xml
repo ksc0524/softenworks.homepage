@@ -17,14 +17,14 @@
   </url>
   <url>
     <loc>https://www.softenworks.com/softenpdf</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-11-10</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.softenworks.com/softenpdf" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.softenworks.com/en/softenpdf" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.softenworks.com/softenpdf" />
   </url>
   <url>
     <loc>https://www.softenworks.com/en/softenpdf</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-11-10</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.softenworks.com/softenpdf" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.softenworks.com/en/softenpdf" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.softenworks.com/softenpdf" />
@@ -56,5 +56,33 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.softenworks.com/software-license-terms" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.softenworks.com/en/software-license-terms" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.softenworks.com/software-license-terms" />
+  </url>
+  <url>
+    <loc>https://www.softenworks.com/release-notes/softenpdf.md</loc>
+    <lastmod>2026-11-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.softenworks.com/release-notes/softenpdf.md" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.softenworks.com/release-notes/softenpdf_en.md" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.softenworks.com/release-notes/softenpdf.md" />
+  </url>
+  <url>
+    <loc>https://www.softenworks.com/release-notes/softenpdf_en.md</loc>
+    <lastmod>2026-11-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.softenworks.com/release-notes/softenpdf.md" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.softenworks.com/release-notes/softenpdf_en.md" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.softenworks.com/release-notes/softenpdf.md" />
+  </url>
+  <url>
+    <loc>https://www.softenworks.com/release-notes/softengantt.md</loc>
+    <lastmod>2026-11-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.softenworks.com/release-notes/softengantt.md" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.softenworks.com/release-notes/softengantt_en.md" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.softenworks.com/release-notes/softengantt.md" />
+  </url>
+  <url>
+    <loc>https://www.softenworks.com/release-notes/softengantt_en.md</loc>
+    <lastmod>2026-11-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.softenworks.com/release-notes/softengantt.md" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.softenworks.com/release-notes/softengantt_en.md" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.softenworks.com/release-notes/softengantt.md" />
   </url>
 </urlset>

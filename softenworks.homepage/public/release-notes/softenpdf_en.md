@@ -1,6 +1,162 @@
 ** SoftenPDF Release Notes - Copyright 2026 SoftenWORKS Co. Ltd. **
 
 
+## v1.7.0
+
+**New**
+
+- Enhanced comparison progress tracking
+  - Local file comparison: Added a progress bar and progress information to the comparison popup
+    - Text comparison: Detailed progress tracking across 3–4 stages per comparison
+    - Image comparison: Detailed progress tracking on a per-page basis
+  - Folder comparison: Changed from per-file progress tracking to detailed progress tracking within each comparison
+    - Text comparison: Detailed progress tracking across 3–4 stages per comparison
+    - Image comparison: Detailed progress tracking on a per-page basis
+  - Added an option to configure the progress refresh interval for local file comparisons: soften.local.progressReload.timeout=milliseconds (default: 500)
+
+- Local file comparison history management
+  - Added the ability to store, manage, and view local file comparison history
+  - Added settings to application.properties
+    - soften.compare.local.result.use: Enables or disables local file comparison history management and viewing. Default: true.
+    - soften.compare.local.result.max: Maximum number of comparison records stored in a single history file. Default: 50.
+    - soften.local.progressReload.timeout: Progress update interval for local file comparisons in milliseconds. Default: 500.
+
+- Added comparison result deletion
+  - Added a Delete button to the "Local File Comparison > Local Comparison History" list
+  - Added a Delete button to the "Folder Comparison > Completed Comparison Results > Folder File Comparison" list
+  - Result links and Delete buttons are hidden when no comparison result is available
+  - Added a site-specific setting to enable or disable result deletion: enableResultDeletion. Default: false.
+  - Administrators can always delete comparison results
+  - Added logging and viewing of comparison result deletion activities in the usage logs
+
+- Added text sorting within PDF pages
+  - Added text sorting mode selection to the text comparison options
+    - None (Original PDF Order): Compares text in the order stored in the PDF without sorting
+    - Text Box Row Grouping: Organizes text into appropriate text boxes, groups boxes with similar vertical positions and spatial alignment, and sorts them horizontally within each group
+    - Text Box Top-Left Position: Sorts all text boxes based on their top-left positions
+  - Added a default text sorting mode setting to sites.yml
+    - textSortMode under defaultTextOpts: None/RowGroup/TopPosition
+
+- Added system usage monitoring
+  - Currently logged-in users (active license usage)
+    - View information about currently active users
+    - Force logout functionality
+  - System usage statistics charts by period
+    - Daily, weekly, and monthly charts
+    - Statistics on user counts, login counts, and peak concurrent license usage
+
+- Added automatic data backup when saving user information
+
+- Added automatic data backup when saving site information
+
+- Added Custom SSO support
+  - Enables automatic authentication to SoftenPDF through an external authentication system
+  - Configuration: soften.authentication.sso=Custom
+  - Added configurable user mapping between the IdP system and SoftenPDF: soften.authentication.sso.user-mapping
+    - UserID: Used when user IDs are identical across both systems
+    - SSOKey: Maps users using the IdP user ID stored in the corresponding SoftenPDF user information
+
+- Added a common script dialog
+
+**Changes**
+
+- Changed the sites.yml structure: adjustPageBox, cropBox, cropBoxExpression → Migration required
+
+- Improved file loading efficiency: Prevented redundant file loading under certain options to reduce comparison time
+
+- Improved difference navigation for text comparison results containing only additions or only deletions
+  - Previously: Navigation was performed only in the document containing the difference
+  - Improved: Even when a document has no corresponding difference, the viewer navigates to an estimated matching position based on the difference in the other document
+
+- Improved handling of the option to ignore whitespace type differences: Reworked the underlying processing logic to improve comparison results
+
+- Fixed an issue where compared file names were not displayed in certain usage logs
+
+- Added a parameter to navigate directly to a specific difference when opening the comparison result viewer: diff=#
+
+- Updated the default Logback configuration
+  - Prevented automatic deletion of older log files
+  - Increased the maximum log file size: 10 MB → 100 MB
+  - Enabled ZIP compression of archived log files for all log categories
+
+- Changed the external custom template engine
+  - Velocity → Thymeleaf: To improve maintainability and address potential update and security concerns
+  - Added support for using the multilingual Message Source bundled with the product
+
+- Changed branding to SoftenWORKS
+  - Message key changed to common.company
+  - Banner changed to SOFTEN
+
+- Improved error handling
+  - Improved CSRF-related error handling and messages
+  - Improved handling of combined CSRF and session-related scenarios
+
+- Other improvements
+  - Added a language selection button to the login page
+  - Improved file upload error logging
+  - Added support for specifying an INI file in Linux environments
+  - Improved configuration of refresh intervals for local comparison progress and folder comparison data
+  - Improved internationalization settings for local comparison progress messages
+  - Improved the build and deployment environment
+  - Added Account$SoftenPdfRole to the deployment of development environment classes
+  - Improved the design and layout of selected screens
+
+**Bugfix**
+
+- Fixed an issue where selecting a file from completed folder comparison history did not display the result on sites other than the default site
+
+- Fixed an issue where folder comparison history data could fail to load depending on the number of completed comparison records
+
+- Fixed an issue where a transparent overlay beneath the Summary action buttons in the left panel of the result viewer prevented users from clicking buttons in the left PDF navigation panel
+
+- Eliminated potential sources of errors
+  - Fixed calculation errors in text rotation detection
+  - Eliminated potential errors caused by the ordering of comparison differences
+  - Eliminated potential errors caused by other calculation discrepancies
+
+**Updates**
+
+The following changes may be required when upgrading to this version.
+
+- Migration to Thymeleaf syntax: Required if custom pages have been developed
+  - Convert existing Velocity template syntax to Thymeleaf syntax
+
+- application.properties
+  - soften.compare.local.result.use: Enables or disables local comparison history. Set to false to disable this feature.
+  - soften.compare.local.result.max: Configure this property if the maximum number of comparison records stored in a single local comparison history file needs to be changed from the default of 50.
+  - soften.local.progressReload.timeout: Configure this property if the progress update interval for local file comparisons needs to be changed from the default of 500 milliseconds.
+  - log.config.filename.license=license: Specifies the license log file name
+  - Custom SSO settings:
+    - soften.authentication.sso=Custom: Enables Custom SSO
+    - soften.authentication.sso.manager=InMemory: Specifies how Custom SSO context information, including state, is managed. Default: InMemory.
+    - soften.authentication.sso.user-mapping: Specifies the user mapping method (UserID/SSOKey). Default: UserID.
+    - soften.authentication.sso.client-id: Client ID assigned to SoftenPDF by the IdP system
+    - soften.authentication.sso.idp.authenticate: Authentication verification URL of the IdP system
+    - soften.authentication.sso.secret-key: Shared secret key used between SoftenPDF and the IdP system
+    - soften.authentication.sso.state-timeout: State expiration timeout in milliseconds. Default: 300000.
+    - soften.authentication.sso.logout-success: Logout success page URL. Default: /logoutSuccess.
+    - soften.authentication.sso.local-login-enabled: Specifies whether form-based login is also allowed. Default: false.
+
+- message.properties, message_ko.properties:
+  - Changed the message key to common.company
+  - Added messages:
+    - Detailed progress tracking: 2
+    - Local file comparison history: 14
+    - Text sorting options: 8
+    - Folder comparison action buttons: 2
+    - System usage monitoring: 30
+    - Improved error notifications: 3
+    - Custom SSO: 2
+
+- sites.yml
+  - Added settings
+    - enableResultDeletion: Enables or disables comparison result deletion for each site. Default: false.
+    - defaultTextOpts.textSortMode: Text sorting mode within PDF pages (None/RowGroup/TopPosition)
+  - Relocated settings
+    - adjustPageBox: If previously set to true at the top level, move it to both default(Image)Opts and defaultTextOpts
+    - cropBoxExpression: If previously defined at the top level, move its value to both default(Image)Opts and defaultTextOpts
+
+
 ## v1.6.4
 
 **New**

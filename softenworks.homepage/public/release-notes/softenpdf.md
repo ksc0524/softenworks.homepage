@@ -1,6 +1,137 @@
 ** SoftenPDF Release Notes - Copyright 2026 SoftenWORKS Co. Ltd. **
 
 
+## v1.7.0
+
+**New**
+
+- 비교 진행률 상세 관리
+	- 로컬 파일 비교: 비교 팝업 화면에 프로그레스 바 및 진행률 표시
+		- 텍스트 비교: 한 비교에 3 ~ 4 단계로 진행률 상세화
+		- 이미지 비교: 페이지 별로 진행률 상세화
+	- 폴더 비교: 기존 비교 파일 별 진행률 -> 한 비교 내에서 진행률 상세화
+		- 텍스트 비교: 한 비교 당 3 ~ 4 단계로 진행률 상세화
+		- 이미지 비교: 한 비교 당 페이지 별로 진행률 상세화
+	- 로컬 파일 비교 진행률 refresh 시간 설정 옵션 추가: soften.local.progressReload.timeout=밀리초(기본값 500)
+- 로컬 파일 비교 이력 관리
+	- 로컬 파일을 비교한 이력도 데이터로 관리하여 조회하는 화면 제공
+	- application.properties 설정 추가
+		- soften.compare.local.result.use: 로컬 파일 비교 이력 관리/조회 기능 사용 여부 설정. 기본값 true.
+		- soften.compare.local.result.max: 로컬 파일 비교 이력을 한 파일에 저장할 최대 개수. 기본값 50.
+		- soften.local.progressReload.timeout: 로컬 파일 비교 진행률 업데이트 간격 밀리초. 기본 값 500.
+- 비교 결과 데이터 삭제 기능 추가
+	- "로컬 파일 비교 > 로컬 비교 이력" 리스트 내 삭제 버튼 추가
+	- "폴더 비교 > 완료된 비교 결과 > 폴더 파일 비교" 리스트 내 삭제 버튼 추가
+	- 비교 결과가 없으면 링크 및 삭제 버튼 제외
+	- 사이트 별 삭제 기능 제공 여부 설정 추가: enableResultDeletion: 기본 값 false
+	- 관리자는 항상 삭제 가능함
+	- 비교 결과 삭제 정보를 사용성 로그에 저장 및 조회
+- 페이지 내 텍스트 정렬 기능 추가
+	- 텍스트 비교 옵션에 텍스트 정렬 방식 선택 추가
+		- 안함(저장된 순서): 정렬을 사용하지 않고 PDF에 저장된 순서대로 텍스트 비교
+		- 글상자 행 단위 정렬: 적당한 글상자를 구성하고 유사한 높이와 위치의 글상자를 그룹화 하여 그룹 내에서 횡으로 정렬
+		- 글상자 좌상단 정렬: 글상자 간에 좌상단 위치를 기준으로 전체 정렬
+	- sites.yml 에 정렬 모드 기본 값 설정 추가
+		- defaultTextOpts 내에 textSortMode: None/RowGroup/TopPosition
+- 시스템 사용 현황 조회 기능 추가
+	- 현재 로그인된 사용자 목록(활성 라이선스 현황)
+		- 현재 사용 중인 사용자 정보 조회
+		- 강제 로그아웃 기능
+	- 기간 별 시스템 사용 현황 차트 제공
+		- 월간, 주간, 일간 차트 조회
+		- 사용자 수, 로그인 수, 최대 라이선스 사용 개수 집계
+- 사용자 정보 저장 시 데이터 백업 기능 추가
+- 사이트 정보 저장 시 데이터 백업 기능 추가
+- Custom SSO 기능 추가
+	- 타 시스템의 인증으로 SoftenPDF 를 자동 인증 처리하는 Custom SSO 기능 제공
+	- 사용 설정: soften.authentication.sso=Custom
+	- IdP 시스템 사용자와 SoftenPDF 사용자 간 매핑 방식 설정 기능 제공: soften.authentication.sso.user-mapping
+		- UserID: 사용자 ID 가 시스템 간 동일한 경우 설정
+		- SSOKey: SoftenPDF 사용자 정보에 IdP 시스템 사용자 ID를 기입하여 매핑
+- 공통 스크립트 다이얼로그 추가
+
+**Changes**
+
+- sites.yml 구조 변경: adjustPageBox, cropBox, cropBoxExpression -> 마이그레이션 필요
+- 파일 로드 효율 개선: 옵션에 따라 발생할 수 있는 중복 load 를 방지하여 비교 시간을 단축
+- 텍스트 비교 결과 추가만되거나 삭제만 된 차이점 이동 기능 개선
+	- 기존: 변경점이 있는 문서만 이동
+	- 개선: 문서에 변경점이 없어도 상대 문서의 변경점 위치로 추정하여 이동
+- 공백 종류 변경 무시 옵션 처리 개선: 근본적으로 처리하는 방식으로 변경하여 비교 결과가 개선됨
+- 사용성 로그에 비교 파일명이 보이지 않는 상황 개선
+- 비교 결과 화면 오픈 시 차이점으로 바로 이동할 수 있는 파라미터 추가: diff=#
+- 로그백 기본 설정 변경
+	- 과거 파일 삭제되지 않도록 변경
+	- 로그 파일 최대 용량 변경: 10MB -> 100MB
+	- 모든 종류의 로그에 대해 과거 파일 zip 처리
+- 외부 커스텀 템플릿 엔진 변경
+	- Velocity -> Thymeleaf: 업데이트 및 보안 이슈 대비
+	- 제품에 포함된 다국어 Message Source 사용 가능
+- SoftenWORKS 로 변경
+	- message: -> common.company
+	- banner 변경: -> SOFTEN
+- 오류 처리 방식 일부 개선
+	- CSRF 관련 오류 처리 방식 및 메시지 개선
+	- CSRF 및 Session 복합 처리 방식 개선
+- 기타 개선
+	- 로그인 화면에도 언어 변경 버튼 제공
+	- 파일 업로드 오류 로그 개선
+	- 리눅스 환경에서도 ini 파일을 지정할 수 있도록 개선
+	- 로컬 진행률과 폴더 비교 데이터를 refresh 하는 주기 설정 개선
+	- 로컬 비교 진행률 메시지 국제화 설정 개선
+	- 빌드 및 배포 환경 개선
+	- 개발 환경 클래스에 Account$SoftenPdfRole 배포 추가
+	- 일부 화면 디자인 및 구조 개선
+
+**Bugfix**
+
+- default 외 사이트에서 폴더 비교 완료 이력 파일 선택 시 조회 안되던 문제 해결
+- 폴더 비교 완료 이력 개수에 따라 데이터가 조회되지 않는 문제 해결
+- 결과 화면 좌측 Summary 의 기능 버튼 아래 쪽이 투명 바탕으로 가려져 좌측 PDF 탐색창 버튼이 클릭되지 않는 현상 해결
+- 잠재적 오류 발생 원인 제거
+	- 글자 회전 검사 계산 오류 수정
+	- 차이점 결과 순서에 따른 오류 발생 가능성 제거
+	- 기타 계산 차이에 따른 오류 발생 가능성 제거
+
+**Updates**
+
+업그레이드 시 아래의 사항들을 적용해야 할 수 있습니다.
+- Thymeleaf 문법으로 전환: 개발된 커스텀 화면이 있는 경우 필수 변경 사항
+	- 기존 Velocity 문법을 Thymeleaf 문법으로 전환
+- application.properties
+	- soften.compare.local.result.use: 로컬 비교 이력 사용 여부. 사용하지 않을 경우 false 로 설정
+	- soften.compare.local.result.max: 로컬 비교 한 이력 파일에 저장할 비교 개수를 50개 이 외로 바꿀 경우 설정
+	- soften.local.progressReload.timeout: 로컬 파일 비교 진행률이 업데이트 되는 주기를 500밀리초 이 외로 바꿀 경우 설정
+	- log.config.filename.license=license: 라이선스 로그 파일명 설정
+	- Custom SSO 관련 설정:
+		- soften.authentication.sso=Custom: Custom SSO 사용
+		- soften.authentication.sso.manager=InMemory: State 등 Custom SSO context 관리 방식. 기본값 InMemory
+		- soften.authentication.sso.user-mapping: 사용자 매핑 방식 설정(UserID/SSOKey). 기본값 UserID
+		- soften.authentication.sso.client-id: IdP 시스템에 등록된 내 시스템의 클라이언트 아이디.
+		- soften.authentication.sso.idp.authenticate: IdP 시스템의 인증 체크 URL
+		- soften.authentication.sso.secret-key: IdP 시스템과 공유하는 암호화 키
+		- soften.authentication.sso.state-timeout: State 유지 시간(밀리초). 기본값 300000
+		- soften.authentication.sso.logout-success: 로그아웃 화면 URL. 기본값 /logoutSuccess
+		- soften.authentication.sso.local-login-enabled: 폼 로그인도 사용할지 여부. 기본값 false
+- message.properties, message_ko.properties:
+	- common.company 로 key 변경
+	- 추가된 messages:
+		- 진행률 상세화 관련 2개
+		- 로컬 파일 비교 이력 관련 14개
+		- 텍스트 정렬 옵션 관련 8개
+		- 폴더 비교 화면 액션 버튼 관련 2개
+		- 시스템 사용 현황 기능 관련 30개
+		- 오류 알림 개선 관련 3개
+		- Custom SSO 관련 2개
+- sites.yml
+	- 설정 추가
+		- enableResultDeletion: 사이트 별 비교 결과 삭제 기능 사용 여부. 기본 값 false
+		- defaultTextOpts.textSortMode: 페이지 내 텍스트 정렬 옵션 (None/RowGroup/TopPosition)
+	- 위치 변경
+		- adjustPageBox: 기존 상위에 true 로 설정된 경우 default(Image)Opts 와 defaultTextOpts 로 모두 이동 필요
+		- cropBoxExpression: 기존 상위에 값이 있는 경우 default(Image)Opts, defaultTextOpts 로 각각 이동 필요
+
+
 ## v1.6.4
 
 **New**
